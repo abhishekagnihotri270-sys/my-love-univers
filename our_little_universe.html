@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09051b">
+<title>Our Little Universe ✦</title>
+<style>
+:root{--pink:#ff8fca;--lav:#c6a4ff;--white:#fff8ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--white);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 110%,#45205f 0%,#17102f 48%,#070713 100%);overflow-x:hidden}
+#stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:white;opacity:.6;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.5)}}
+.wrap{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:28px 16px}
+.panel{width:min(100%,560px);text-align:center;padding:38px 25px 34px;border:1px solid #ffffff24;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 20px 80px #0008;backdrop-filter:blur(12px)}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#d9baff}
+h1{font-size:clamp(38px,9vw,64px);font-weight:400;line-height:1.05;margin:16px 0;color:#fff;text-shadow:0 0 25px #ed8bff65}
+.sub{font-size:17px;line-height:1.65;color:#e6d9f4;max-width:420px;margin:0 auto 24px}
+.orbit{width:150px;height:150px;margin:20px auto 25px;position:relative;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffb6e6,#a56bdb 36%,#35205f 68%,#100c28 72%);box-shadow:0 0 35px #c47cff88,0 0 90px #a34cff44;animation:float 5s ease-in-out infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #f6d8ff88;border-radius:50%;width:190px;height:65px;transform:rotate(-28deg)}
+.orbit:after{transform:rotate(55deg);width:200px;height:75px;border-color:#ffb2e877}
+.heart{font-size:52px;filter:drop-shadow(0 0 15px #ff8fca);animation:pulse 1.7s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes float{50%{transform:translateY(-9px)}}
+.fields{display:grid;gap:12px;margin:0 auto 16px;max-width:390px}
+input{width:100%;padding:15px 17px;border-radius:14px;border:1px solid #ffffff35;background:#100b26aa;color:white;font:16px Arial;outline:none;text-align:center}
+input::placeholder{color:#c6b5d8}
+input:focus{border-color:#e5a4ff;box-shadow:0 0 0 3px #c77cff20}
+button{border:0;border-radius:999px;padding:15px 28px;background:linear-gradient(100deg,#ff91c8,#bd91ff);color:#24102e;font:bold 15px Arial;letter-spacing:.4px;cursor:pointer;box-shadow:0 8px 28px #d47bff40;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.note{font:12px Arial,sans-serif;color:#b9a9ca;margin-top:18px}
+#result{display:none;animation:appear 1s ease}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.message{font-size:clamp(21px,5vw,29px);line-height:1.5;color:#fff0fb;margin:18px auto;max-width:440px}
+.names{font-size:clamp(30px,7vw,44px);color:#ffb4dc;margin:12px 0;text-shadow:0 0 22px #ff8fca77}
+.small{font:14px/1.8 Arial,sans-serif;color:#ddcde9}
+.again{margin-top:20px;background:transparent;border:1px solid #ffffff55;color:white;box-shadow:none}
+.float-heart{position:absolute;bottom:-30px;font-size:18px;animation:rise 7s linear forwards;opacity:.8}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+footer{margin-top:25px;font:11px Arial,sans-serif;color:#a99ab9;letter-spacing:1px}
+@media(max-width:420px){.panel{padding:30px 18px}.orbit{width:125px;height:125px}.orbit:before{width:160px}.orbit:after{width:170px}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="hearts" id="hearts"></div>
+<main class="wrap">
+<section class="panel">
+  <div class="eyebrow">✦ a little universe, made for two ✦</div>
+  <div class="orbit"><div class="heart">♥</div></div>
+  <div id="intro">
+    <h1>Every Universe<br>Says I Love You</h1>
+    <p class="sub">Somewhere among all the stars, two souls found each other. Enter your names and let the universe tell your story.</p>
+    <div class="fields">
+      <input id="from" maxlength="28" placeholder="Your name" autocomplete="off">
+      <input id="to" maxlength="28" value="Riya" placeholder="Someone special's name" autocomplete="off">
+    </div>
+    <button onclick="openUniverse()">Open our universe ✨</button>
+    <div class="note">A tiny place in the universe, made for you and Riya. ♡</div>
+  </div>
+  <div id="result">
+    <div class="eyebrow">the universe has a message</div>
+    <div class="names"><span id="name1"></span> <span style="color:#ff9bce">♥</span> <span id="name2"></span></div>
+    <p class="message">Out of all the stars, all the galaxies, and all the possibilities… I would still choose you.</p>
+    <p class="small">You are my favourite hello, my safest place, and the beautiful part of every tomorrow.<br><span style="color:#ffb4dc">I love u, Riya. Love u for every universe. ✦</span></p>
+    <button class="again" onclick="resetPage()">Create another universe</button>
+  </div>
+  <footer>MADE WITH LOVE · UNDER THE SAME STARS</footer>
+</section>
+</main>
+<script>
+const starField=document.getElementById('stars');
+for(let i=0;i<125;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.opacity=(.2+Math.random()*.7);s.style.transform='scale('+(0.5+Math.random()*1.5)+')';starField.appendChild(s)}
+function openUniverse(){
+ const a=document.getElementById('from').value.trim(),b=document.getElementById('to').value.trim();
+ if(!a||!b){alert('Please enter both names first ✨');return}
+ document.getElementById('name1').textContent=a;
+ document.getElementById('name2').textContent=b;
+ document.getElementById('intro').style.display='none';
+ document.getElementById('result').style.display='block';
+ for(let i=0;i<24;i++)setTimeout(makeHeart,i*180);
+}
+function makeHeart(){
+ const h=document.createElement('span');h.className='float-heart';h.textContent=['♥','✦','♡'][Math.floor(Math.random()*3)];
+ h.style.left=Math.random()*100+'%';h.style.color=['#ff9dcc','#d4a8ff','#fff'][Math.floor(Math.random()*3)];
+ h.style.animationDuration=(5+Math.random()*4)+'s';document.getElementById('hearts').appendChild(h);
+ setTimeout(()=>h.remove(),9500);
+}
+function resetPage(){document.getElementById('result').style.display='none';document.getElementById('intro').style.display='block';document.getElementById('from').value='';document.getElementById('to').value=''}
+setInterval(()=>{if(document.getElementById('result').style.display==='block')makeHeart()},900);
+</script>
+</body>
+</html>
